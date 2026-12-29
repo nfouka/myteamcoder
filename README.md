@@ -1,5 +1,7 @@
 # MyTeamCODER
 
+[![Your AI agents code as a team](img/myteamcoder-en.gif)](https://nfouka.github.io/myteamcoder/)
+
 Page de présentation : https://nfouka.github.io/myteamcoder/
 
 Site statique, sans compilation : `index.html`, `style.css`, `page.js`. Chaque envoi sur `main` met la page à jour.

@@ -4,13 +4,24 @@ const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement.style;
 
+// Film d'ouverture ; à l'arrêt si le visiteur a demandé moins d'animations.
+const film = $('film'), filmButton = $('film-pause');
+const playFilm = on => {
+  if (on) film.play().catch(() => playFilm(false)); else film.pause();
+  filmButton.textContent = on ? '❚❚' : '▶';
+  filmButton.setAttribute('aria-pressed', !on);
+};
+filmButton.onclick = () => playFilm(film.paused);
+playFilm(!calm);
+
 // Ouverture : la tête s'assemble, suit la souris, puis s'ouvre et on plonge dans ses yeux en descendant.
 const pin = $('pin'), stage = $('stage'), flux = $('flux');
 const set = (name, value) => pin.style.setProperty(name, value);
 const clamp = v => Math.max(0, Math.min(1, v));
 let t = 0;
 if (!calm) {
-  const born = performance.now(), aim = { x: 0, y: 0 }, look = { x: 0, y: 0 };
+  let born = 0; // la tête s'assemble quand elle arrive à l'écran
+  const aim = { x: 0, y: 0 }, look = { x: 0, y: 0 };
   let onScreen = true, running = false;
   addEventListener('pointermove', e => {
     aim.x = e.clientX / innerWidth * 2 - 1; aim.y = e.clientY / innerHeight * 2 - 1;
@@ -34,12 +45,13 @@ if (!calm) {
   };
   new ResizeObserver(measure).observe(pin);
 
-  let last = born;
+  let last = 0;
   const frame = now => {
     if (!onScreen || document.hidden) { running = false; return; }
-    const room = pin.parentElement.offsetHeight - innerHeight;
-    t = clamp(room > 40 ? scrollY / room : 0);
-    const arrival = 1 - clamp((now - born) / 1500);
+    const hero = pin.parentElement, room = hero.offsetHeight - innerHeight;
+    if (!born && scrollY > hero.offsetTop - innerHeight * 0.6) born = now;
+    t = clamp(room > 40 ? (scrollY - hero.offsetTop) / room : 0);
+    const arrival = born ? 1 - clamp((now - born) / 1500) : 1;
     look.x += (aim.x - look.x) * 0.07; look.y += (aim.y - look.y) * 0.07;
     set('--t', t.toFixed(4));
     set('--x', (look.x * (1 - t)).toFixed(3)); set('--y', (look.y * (1 - t)).toFixed(3));
