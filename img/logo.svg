@@ -16,7 +16,7 @@
       </g>
       <g class="p mask">
         <path fill="url(#steel)" d="M50 56L68 61L66 84L58 94H42L34 84L32 61Z"/>
-        <path fill="none" stroke="#7f8a9a" stroke-width="1.6" d="M50 57V93M37 69L46 71M63 69L54 71M38 76L46 78M62 76L54 78M39 83L46 85M61 83L54 85"/>
+        <path fill="none" stroke="#364154" stroke-width="2" stroke-linecap="round" d="M50 57V93M37 69L46 71M63 69L54 71M38 76L46 78M62 76L54 78M39 83L46 85M61 83L54 85"/>
       </g>
       <g class="p left"><use href="#side" transform="translate(100 0) scale(-1 1)"/></g>
       <g class="p right"><use href="#side"/></g>
