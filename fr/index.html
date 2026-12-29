@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyTeamCODER : vos agents IA codent en équipe</title>
+<meta name="description" content="Application de bureau qui fait travailler plusieurs agents de code sur un seul écran. L'un dirige et contrôle, les autres écrivent.">
+<meta name="theme-color" content="#060a14">
+<meta property="og:title" content="MyTeamCODER">
+<meta property="og:description" content="Vos agents IA codent en équipe, sur un seul écran.">
+<meta property="og:image" content="https://nfouka.github.io/myteamcoder/img/partage.png">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://nfouka.github.io/myteamcoder/">
+<link rel="alternate" hreflang="fr" href="https://nfouka.github.io/myteamcoder/fr/">
+<link rel="alternate" hreflang="x-default" href="https://nfouka.github.io/myteamcoder/">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=0e3a6325">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <a class="mark" href="#haut" aria-label="MyTeamCODER, haut de page"><img src="../img/logo.svg" alt="" width="30" height="30"><span><i>My</i>Team<b>CODER</b></span></a>
+  <nav aria-label="Sections">
+    <a href="#duo">Le duo</a><a href="#ecran">L'application</a><a href="#demos">Démos</a><a href="#lancer">Lancer</a><a href="#equipe">Équipe</a><span class="langs"><a href="../" lang="en" hreflang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1f3f94" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0L60 40M60 0L0 40"/><path stroke="#d3263a" stroke-width="3" d="M0 0L60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0V40M0 20H60"/><path stroke="#d3263a" stroke-width="8" d="M30 0V40M0 20H60"/></svg></a><a href="./" lang="fr" hreflang="fr" title="Français" aria-label="Français" aria-current="page"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3f94" d="M0 0h10v20H0z"/><path fill="#e1343f" d="M20 0h10v20H20z"/></svg></a></span>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="hero" id="haut">
+  <div class="pin" id="pin">
+  <canvas id="flux" aria-hidden="true"></canvas>
+  <div class="stage" id="stage">
+    <div class="radar" aria-hidden="true"><span class="sweep"></span></div>
+    <p class="word" aria-hidden="true"><span><i>My</i>Team</span><span>CODER</span></p>
+    <svg class="head" viewBox="-6 -4 112 104" role="img" aria-label="Logo de MyTeamCODER : la tête d'Optimus">
+      <defs>
+        <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="72" y2="60"><stop stop-color="#fff"/><stop offset="1" stop-color="#7f8a9a"/></linearGradient>
+        <linearGradient id="helm" gradientUnits="userSpaceOnUse" x1="50" y1="8" x2="50" y2="46"><stop stop-color="#4399ff"/><stop offset="1" stop-color="#17377f"/></linearGradient>
+        <radialGradient id="halo"><stop stop-color="#6fe9ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fe9ff" stop-opacity="0"/></radialGradient>
+        <g id="side">
+          <path fill="#d5dce6" d="M88 8L92 10L93 48L87 48Z"/>
+          <path fill="#2f6bde" d="M72 30L86 34L87 74L76 86L71 62Z"/>
+          <path fill="#17377f" d="M84 38L95 41L95 61L85 64Z"/>
+          <path fill="#d8342f" d="M87 46L92 47L92 56L87 57Z"/>
+        </g>
+      </defs>
+      <g class="p face">
+        <path fill="#17377f" d="M30 34H70L74 66L64 88H36L26 66Z"/>
+        <g class="eyes"><ellipse cx="50" cy="51" rx="34" ry="15" fill="url(#halo)"/><path fill="#6fe9ff" d="M31 46L47 50L46 56L33 54ZM69 46L53 50L54 56L67 54Z"/></g>
+      </g>
+      <g class="p mask">
+        <path fill="url(#steel)" d="M50 56L68 61L66 84L58 94H42L34 84L32 61Z"/>
+        <path fill="none" stroke="#7f8a9a" stroke-width="1.6" d="M50 57V93M37 69L46 71M63 69L54 71M38 76L46 78M62 76L54 78M39 83L46 85M61 83L54 85"/>
+      </g>
+      <g class="p left"><use href="#side" transform="translate(100 0) scale(-1 1)"/></g>
+      <g class="p right"><use href="#side"/></g>
+      <g class="p crest">
+        <path fill="url(#helm)" d="M36 12H64L76 30L74 45L57 46L50 52L43 46L26 45L24 30Z"/>
+        <path fill="url(#steel)" d="M45 6H55L58 30L50 46L42 30Z"/>
+        <path fill="#d8342f" d="M47.5 11H52.5L54 28L50 36L46 28Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="intro">
+    <h1>Vos agents IA codent en équipe.</h1>
+    <div>
+      <p>MyTeamCODER réunit plusieurs agents de code sur un seul écran. L'un dirige et contrôle, l'autre écrit, et vous suivez tout en direct.</p>
+      <p class="go"><a class="btn" href="#duo">Voir un duo travailler</a><a class="link" href="#demos">Voir les démos</a></p>
+    </div>
+  </div>
+  <div class="flash" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="duo" id="duo">
+  <div class="lead">
+    <h2>Un agent dirige.<br>L'autre écrit le code.</h2>
+    <p>Dans un duo, l'orchestrateur découpe votre demande et confie chaque étape au développeur. Il contrôle ensuite le résultat, et ce qui ne marche pas repart en correction.</p>
+  </div>
+  <div class="bench" id="bench">
+    <div class="steps"><ol id="steps"><li>Export</li><li>Tests</li><li>Contrôle final</li></ol><button id="pause" type="button" aria-pressed="false">Pause</button></div>
+    <div class="pane orch"><h3>Orchestrateur <small>dirige et contrôle</small></h3><div class="log" id="logo"></div></div>
+    <div class="bus" id="bus" aria-hidden="true"><i></i></div>
+    <div class="pane dev"><h3>Développeur <small>écrit le code</small></h3><div class="log" id="logd"></div></div>
+  </div>
+  <p class="note">Scène d'exemple, reconstituée d'après l'application.</p>
+</section>
+
+<section class="modes">
+  <h2>À chaque travail, son équipe</h2>
+  <table>
+    <thead><tr><th scope="col">Mode</th><th scope="col">Qui écrit le code</th><th scope="col">Pour quoi</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">opencode</th><td>Le modèle que vous choisissez</td><td>Modifications courtes, ou code à garder sur un modèle interne</td></tr>
+      <tr><th scope="row">Claude Code</th><td>Claude</td><td>Travail difficile : architecture, bug complexe</td></tr>
+      <tr class="hot"><th scope="row">Duo</th><td>Un modèle opencode, dirigé par Claude</td><td>Fonctions complètes, avec plusieurs fichiers et des tests</td></tr>
+      <tr><th scope="row">Duo local</th><td>Un modèle opencode, dirigé par un autre</td><td>Comme le duo, sans Claude</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="screen" id="ecran">
+  <h2>De vraies consoles, côte à côte</h2>
+  <div class="tabs" role="tablist" aria-label="Pages de l'application">
+    <button role="tab" id="t0" aria-controls="view" aria-selected="true" data-img="sessions" data-w="2149" data-h="1072" data-alt="Six agents au travail dans six consoles, avec les lignes ajoutées en vert et retirées en rouge">Sessions</button>
+    <button role="tab" id="t1" aria-controls="view" aria-selected="false" tabindex="-1" data-img="jobs" data-w="1146" data-h="556" data-alt="Trois jobs : un arrêté, un terminé, un programmé pour la nuit">Jobs</button>
+    <button role="tab" id="t2" aria-controls="view" aria-selected="false" tabindex="-1" data-img="statistiques" data-w="1386" data-h="1136" data-alt="Tokens consommés par modèle, en histogramme et en tableau">Statistiques</button>
+  </div>
+  <div class="view" id="view" role="tabpanel" aria-labelledby="t0">
+    <img id="shot" src="../img/sessions.webp" width="2149" height="1072" alt="Six agents au travail dans six consoles, avec les lignes ajoutées en vert et retirées en rouge">
+    <p id="legend">Chaque agent a sa console et son dossier. Une couleur dit s'il travaille, s'il a fini ou s'il attend votre accord.</p>
+  </div>
+  <p class="note">Projets, agents et chiffres d'exemple.</p>
+</section>
+
+<section class="rules">
+  <h2>« Propre mais trop simple » ne suffit pas</h2>
+  <div class="two">
+    <div>
+      <p class="big">Avec l'option Exigence élevée, l'application refuse de passer à l'étape suivante tant que le travail n'a pas été contrôlé et noté.</p>
+      <p>L'orchestrateur compare le résultat à un vrai exemple et cite ses points les plus faibles. Avec le contrôle visuel, il ouvre la page, l'essaie et regarde des captures. Un second regard juge le tout sans connaître les notes déjà mises.</p>
+    </div>
+    <dl>
+      <div><dt>Chaque tâche peut s'annuler</dt><dd>Le projet est sauvegardé avant chaque tâche. Vous gardez, ou vous revenez en arrière.</dd></div>
+      <div><dt>Le travail peut attendre la nuit</dt><dd>Préparez plusieurs sessions dans un job et choisissez l'heure du départ.</dd></div>
+      <div><dt>Vos conversations reprennent</dt><dd>Fermée à la main ou brusquement, une session retrouve son fil et son étape.</dd></div>
+      <div><dt>Vous savez ce que ça consomme</dt><dd>Tokens, électricité et CO₂ estimés, état des cartes graphiques en direct.</dd></div>
+      <div><dt>Vos accès sont chiffrés</dt><dd>Un mot de passe, que personne ne peut retrouver, protège vos connexions.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="demos" id="demos">
+  <h2>Réalisé avec MyTeamCODER</h2>
+  <article class="demo">
+    <a class="tunnel" href="https://nfouka.github.io/benchmark/" aria-label="Ouvrir la station de métro 3D"><svg viewBox="0 0 640 400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path class="rail" d="M320 200L170 400M320 200L280 400M320 200L360 400M320 200L470 400"/><g id="tunnel"></g></svg></a>
+    <div>
+      <h3>Station de métro 3D</h3>
+      <p>Quatre niveaux à explorer dans le navigateur, des rames animées, puis un mode combat. Textures, modèles et sons seront générés par le code, sans aucun fichier externe.</p>
+      <dl class="crew">
+        <div class="c-dev"><dt>Développeur</dt><dd><strong>100 %</strong><span>du code de la démo est écrit par <a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF">NemoChonk-Nano-95B-A7B</a>, un SLM à 7 milliards de paramètres actifs, sur notre propre serveur.</span></dd></div>
+        <div class="c-orch"><dt>Orchestrateur</dt><dd><strong>0 ligne</strong><span>de code pour <b>Claude Code</b>. Avec Opus, il prépare le plan, confie les étapes et contrôle le résultat.</span></dd></div>
+        <div class="c-time"><dt>Temps de développement estimé</dt><dd><strong>~ 4 h 03</strong><span>pour les 22 étapes prévues, avec un modèle qui tourne sur une seule carte graphique <b>NVIDIA RTX PRO 4000</b> (24 Go), avec une partie en mémoire vive.</span></dd></div>
+      </dl>
+      <p class="state">En construction : la page se met à jour à chaque étape.</p>
+      <p class="go"><a class="btn" href="https://nfouka.github.io/benchmark/">Ouvrir la démo</a><a class="link" href="https://github.com/nfouka/benchmark">Voir son code</a></p>
+    </div>
+  </article>
+  <p class="note">D'autres démos suivront ici.</p>
+</section>
+
+<section class="start" id="lancer">
+  <h2>Prêt en une commande</h2>
+  <div class="two">
+    <div>
+      <pre><code><span># Windows</span>
+lancer.cmd
+
+<span># Linux</span>
+./lancer.sh</code></pre>
+      <p>Le premier lancement compile l'application et télécharge ses dépendances. Le code source n'est pas public pour l'instant.</p>
+    </div>
+    <ul>
+      <li><b>Windows 11 ou Linux</b>, avec un bureau graphique</li>
+      <li><b>Java 17</b> ou plus récent, et <b>Maven 3.9</b></li>
+      <li><b>opencode</b> ou <b>Claude Code</b>. Un seul suffit, sauf pour le duo avec Claude</li>
+      <li><b>Git</b>, pour les sauvegardes automatiques</li>
+    </ul>
+  </div>
+  <p class="privacy"><b>Où va votre code ?</b> L'application tourne sur votre ordinateur, mais chaque agent envoie ce qu'il lit au service qui héberge son modèle. Pour un projet confidentiel, choisissez opencode ou un duo local, avec des modèles internes.</p>
+</section>
+
+<section class="team" id="equipe">
+  <h2>L'équipe derrière MyTeamCODER</h2>
+  <div class="link-up" aria-hidden="true"><img src="../img/logo.svg" alt="" width="92" height="92"><i></i></div>
+  <ul>
+    <li><span class="orbit" aria-hidden="true"><b>FD</b></span><p>Frédéric <strong>Daurat</strong></p></li>
+    <li><span class="orbit" aria-hidden="true"><b>CC</b></span><p>Cédric <strong>Carlotti</strong></p></li>
+    <li><span class="orbit" aria-hidden="true"><b>NF</b></span><p>Nadir <strong>Fouka</strong></p></li>
+  </ul>
+</section>
+</main>
+
+<footer><img src="../img/logo.svg" alt="" width="44" height="44"><p>MyTeamCODER, plateforme d'orchestration d'agents IA pour le développement logiciel.</p></footer>
+<script src="../page.js?v=7ee3a9fa"></script>
+</body>
+</html>

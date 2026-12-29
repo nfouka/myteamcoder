@@ -1,3 +1,5 @@
+const en = document.documentElement.lang === 'en';
+const folder = new URL('.', document.currentScript.src); // la page française est dans un sous-dossier
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement.style;
@@ -70,7 +72,7 @@ if (!calm) {
 }
 
 // Scène du duo : [qui, style, texte] ; '>' et '<' font passer le signal, un nombre change l'étape.
-const scene = [
+const french = [
   ['o', '', '❯ Ajoute un export CSV des commandes'], ['o', 'dim', 'Je découpe le travail en trois étapes.'], [0],
   ['o', 'say', '→ Écris exporter() dans src/commandes/export.ts'], ['>'],
   ['d', 'dim', 'Edit src/commandes/export.ts'], ['d', 'del', '- return JSON.stringify(liste);'],
@@ -83,6 +85,28 @@ const scene = [
   ['d', 'dim', 'Write test/export.test.ts'], ['d', 'dim', '$ npm test'], ['d', 'ok', '✓ 18 tests réussis'], ['<'],
   [2], ['o', 'dim', '$ npm test'], ['o', 'ok', '✓ 18 tests réussis'], ['o', 'ok', '✓ La demande est respectée'], [3],
 ];
+const english = {
+  '❯ Ajoute un export CSV des commandes': '❯ Add a CSV export for orders',
+  'Je découpe le travail en trois étapes.': 'I split the work into three steps.',
+  '→ Écris exporter() dans src/commandes/export.ts': '→ Write exportOrders() in src/orders/export.ts',
+  'Edit src/commandes/export.ts': 'Edit src/orders/export.ts',
+  '- return JSON.stringify(liste);': '- return JSON.stringify(orders);',
+  '+ const ENTETE = ["numero", "client", "total"];': '+ const HEADER = ["number", "customer", "total"];',
+  '+ const lignes = liste.map(ligne);': '+ const rows = orders.map(toRow);',
+  '+ return [ENTETE, ...lignes].join("\\n");': '+ return [HEADER, ...rows].join("\\n");',
+  "L'export est écrit.": 'The export is written.',
+  'Je relis le fichier.': 'I am reviewing the file.',
+  '✗ Un point-virgule dans un nom casse la ligne': '✗ A semicolon in a name breaks the row',
+  '→ Protège les points-virgules et les guillemets': '→ Escape semicolons and quotes',
+  '+ function proteger(valeur: unknown) {': '+ function escape(value: unknown) {',
+  '+   return `"${texte.replaceAll(\'"\', \'""\')}"`;': '+   return `"${text.replaceAll(\'"\', \'""\')}"`;',
+  'Corrigé.': 'Fixed.',
+  '✓ Export accepté': '✓ Export accepted',
+  '→ Écris les tests, liste vide comprise': '→ Write the tests, including an empty list',
+  '✓ 18 tests réussis': '✓ 18 tests passed',
+  '✓ La demande est respectée': '✓ The request is met',
+};
+const scene = en ? french.map(line => line.length < 3 ? line : [line[0], line[1], english[line[2]] ?? line[2]]) : french;
 const logs = { o: $('logo'), d: $('logd') }, steps = [...$('steps').children], bus = $('bus');
 let at = 0, paused = false, visible = false, timer = 0;
 function play(now) {
@@ -117,7 +141,7 @@ if (calm) {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) resume(); }, { threshold: 0.15 }).observe($('bench'));
   $('pause').onclick = e => {
     paused = !paused;
-    e.target.textContent = paused ? 'Reprendre' : 'Pause';
+    e.target.textContent = paused ? (en ? 'Resume' : 'Reprendre') : 'Pause';
     e.target.setAttribute('aria-pressed', paused);
     if (!paused) resume();
   };
@@ -126,14 +150,16 @@ if (calm) {
 // Pages de l'application
 const legends = {
   sessions: $('legend').textContent,
-  jobs: "Un job enchaîne des sessions préparées d'avance, l'une après l'autre ou toutes ensemble, tout de suite ou à l'heure choisie.",
-  statistiques: 'Les tokens de chaque modèle, fournisseur ou projet, sur un jour, un mois ou tout l\'historique.',
+  jobs: en ? 'A job runs sessions you prepared in advance, one after another or all at once, right away or at the time you choose.'
+    : "Un job enchaîne des sessions préparées d'avance, l'une après l'autre ou toutes ensemble, tout de suite ou à l'heure choisie.",
+  statistiques: en ? 'Tokens for each model, provider or project, over a day, a month or all time.'
+    : 'Les tokens de chaque modèle, fournisseur ou projet, sur un jour, un mois ou tout l\'historique.',
 };
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function select(tab) {
   tabs.forEach(t => { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1; });
   const { img, alt, w, h } = tab.dataset, shot = $('shot');
-  Object.assign(shot, { src: `img/${img}.webp`, alt, width: w, height: h });
+  Object.assign(shot, { src: new URL(`img/${img}.webp`, folder).href, alt, width: w, height: h });
   $('legend').textContent = legends[img];
   $('view').setAttribute('aria-labelledby', tab.id);
 }

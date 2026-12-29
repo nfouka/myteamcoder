@@ -7,3 +7,5 @@ Site statique, sans compilation : `index.html`, `style.css`, `page.js`. Chaque e
 Polices sous licence OFL : Saira et JetBrains Mono (voir `fonts/`).
 
 Après un changement de `style.css` ou `page.js`, changer aussi leur `?v=…` dans `index.html`, sinon les navigateurs peuvent garder l’ancienne version quelques minutes.
+
+La page par défaut est en anglais (`index.html`), la version française dans `fr/index.html` : reporter chaque changement de texte dans les deux pages.
