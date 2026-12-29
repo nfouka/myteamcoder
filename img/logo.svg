@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="72" y2="60"><stop stop-color="#fff"/><stop offset="1" stop-color="#7f8a9a"/></linearGradient>
+        <linearGradient id="helm" gradientUnits="userSpaceOnUse" x1="50" y1="8" x2="50" y2="46"><stop stop-color="#4399ff"/><stop offset="1" stop-color="#17377f"/></linearGradient>
+        <radialGradient id="halo"><stop stop-color="#6fe9ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fe9ff" stop-opacity="0"/></radialGradient>
+        <g id="side">
+          <path fill="#d5dce6" d="M88 8L92 10L93 48L87 48Z"/>
+          <path fill="#2f6bde" d="M72 30L86 34L87 74L76 86L71 62Z"/>
+          <path fill="#17377f" d="M84 38L95 41L95 61L85 64Z"/>
+          <path fill="#d8342f" d="M87 46L92 47L92 56L87 57Z"/>
+        </g>
+      </defs>
+      <g class="p face">
+        <path fill="#17377f" d="M30 34H70L74 66L64 88H36L26 66Z"/>
+        <g class="eyes"><ellipse cx="50" cy="51" rx="34" ry="15" fill="url(#halo)"/><path fill="#6fe9ff" d="M31 46L47 50L46 56L33 54ZM69 46L53 50L54 56L67 54Z"/></g>
+      </g>
+      <g class="p mask">
+        <path fill="url(#steel)" d="M50 56L68 61L66 84L58 94H42L34 84L32 61Z"/>
+        <path fill="none" stroke="#7f8a9a" stroke-width="1.6" d="M50 57V93M37 69L46 71M63 69L54 71M38 76L46 78M62 76L54 78M39 83L46 85M61 83L54 85"/>
+      </g>
+      <g class="p left"><use href="#side" transform="translate(100 0) scale(-1 1)"/></g>
+      <g class="p right"><use href="#side"/></g>
+      <g class="p crest">
+        <path fill="url(#helm)" d="M36 12H64L76 30L74 45L57 46L50 52L43 46L26 45L24 30Z"/>
+        <path fill="url(#steel)" d="M45 6H55L58 30L50 46L42 30Z"/>
+        <path fill="#d8342f" d="M47.5 11H52.5L54 28L50 36L46 28Z"/>
+      </g>
+    </svg>

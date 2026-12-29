@@ -1,0 +1,155 @@
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement.style;
+
+// Ouverture : la tête s'assemble, suit la souris, puis s'ouvre et on plonge dans ses yeux en descendant.
+const pin = $('pin'), stage = $('stage'), flux = $('flux');
+const set = (name, value) => pin.style.setProperty(name, value);
+const clamp = v => Math.max(0, Math.min(1, v));
+let t = 0;
+if (!calm) {
+  const born = performance.now(), aim = { x: 0, y: 0 }, look = { x: 0, y: 0 };
+  let onScreen = true, running = false;
+  addEventListener('pointermove', e => {
+    aim.x = e.clientX / innerWidth * 2 - 1; aim.y = e.clientY / innerHeight * 2 - 1;
+  }, { passive: true });
+
+  // Le code des agents : cyan à gauche (orchestrateur), rouge à droite (développeur), aspiré vers les yeux.
+  const g = flux.getContext('2d');
+  const words = ['const', 'return', '=>', '{ }', '</>', 'test', '++', 'async', '[ ]', 'plan', '✓', 'git', '&&', 'class', '0x4F', 'await'];
+  const bits = Array.from({ length: innerWidth < 820 ? 46 : 110 }, () => ({
+    at: Math.random(), speed: 0.00005 + Math.random() * 0.00009, side: Math.random() < 0.5 ? -1 : 1,
+    high: Math.random() * 2 - 1, bend: Math.random() * 2 - 1, word: words[Math.floor(Math.random() * words.length)], size: 11 + Math.random() * 7,
+  }));
+  let w = 0, h = 0, eyes = 0;
+  const measure = () => {
+    const scale = Math.min(2, devicePixelRatio);
+    w = flux.clientWidth; h = flux.clientHeight;
+    flux.width = w * scale; flux.height = h * scale;
+    g.setTransform(scale, 0, 0, scale, 0, 0);
+    const box = stage.querySelector('.head');
+    eyes = stage.offsetTop + (stage.clientHeight - parseFloat(getComputedStyle(box).marginBottom)) / 2;
+  };
+  new ResizeObserver(measure).observe(pin);
+
+  let last = born;
+  const frame = now => {
+    if (!onScreen || document.hidden) { running = false; return; }
+    const room = pin.parentElement.offsetHeight - innerHeight;
+    t = clamp(room > 40 ? scrollY / room : 0);
+    const arrival = 1 - clamp((now - born) / 1500);
+    look.x += (aim.x - look.x) * 0.07; look.y += (aim.y - look.y) * 0.07;
+    set('--t', t.toFixed(4));
+    set('--x', (look.x * (1 - t)).toFixed(3)); set('--y', (look.y * (1 - t)).toFixed(3));
+    set('--open', Math.max(arrival ** 3 * 3, t * 1.5).toFixed(3));
+    set('--zoom', (1 + 9 * t ** 2.6).toFixed(3));
+    set('--seen', (1 - clamp((t - 0.6) / 0.2)).toFixed(3));
+    set('--flash', (clamp((t - 0.38) / 0.24) * (1 - clamp((t - 0.64) / 0.2))).toFixed(3));
+    g.clearRect(0, 0, w, h);
+    if (t < 0.6) {
+      const step = Math.min(50, now - last) * (1 + t * 9);
+      for (const b of bits) {
+        b.at = (b.at + b.speed * step) % 1;
+        const p = b.at ** 1.8, far = 1 - p;
+        g.globalAlpha = Math.min(1, b.at * 5) * clamp(far * 3) * 0.62;
+        g.fillStyle = b.side < 0 ? '#6fe9ff' : '#ff625c';
+        g.font = `500 ${(b.size * (0.45 + far * 0.75)).toFixed(1)}px JB, monospace`;
+        g.fillText(b.word, w / 2 + b.side * far * w * 0.56, eyes + b.high * far * h * 0.52 + Math.sin(p * 4) * b.bend * 60 * far);
+      }
+      g.globalAlpha = 1;
+    }
+    last = now;
+    requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!running && onScreen && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; wake(); }).observe(pin.parentElement);
+  document.addEventListener('visibilitychange', wake);
+  wake();
+} else {
+  flux.hidden = true;
+}
+
+// Scène du duo : [qui, style, texte] ; '>' et '<' font passer le signal, un nombre change l'étape.
+const scene = [
+  ['o', '', '❯ Ajoute un export CSV des commandes'], ['o', 'dim', 'Je découpe le travail en trois étapes.'], [0],
+  ['o', 'say', '→ Écris exporter() dans src/commandes/export.ts'], ['>'],
+  ['d', 'dim', 'Edit src/commandes/export.ts'], ['d', 'del', '- return JSON.stringify(liste);'],
+  ['d', 'add', '+ const ENTETE = ["numero", "client", "total"];'], ['d', 'add', '+ const lignes = liste.map(ligne);'],
+  ['d', 'add', '+ return [ENTETE, ...lignes].join("\\n");'], ['d', '', "L'export est écrit."], ['<'],
+  ['o', 'dim', 'Je relis le fichier.'], ['o', 'no', '✗ Un point-virgule dans un nom casse la ligne'],
+  ['o', 'say', '→ Protège les points-virgules et les guillemets'], ['>'],
+  ['d', 'add', '+ function proteger(valeur: unknown) {'], ['d', 'add', '+   return `"${texte.replaceAll(\'"\', \'""\')}"`;'], ['d', '', 'Corrigé.'], ['<'],
+  ['o', 'ok', '✓ Export accepté'], [1], ['o', 'say', '→ Écris les tests, liste vide comprise'], ['>'],
+  ['d', 'dim', 'Write test/export.test.ts'], ['d', 'dim', '$ npm test'], ['d', 'ok', '✓ 18 tests réussis'], ['<'],
+  [2], ['o', 'dim', '$ npm test'], ['o', 'ok', '✓ 18 tests réussis'], ['o', 'ok', '✓ La demande est respectée'], [3],
+];
+const logs = { o: $('logo'), d: $('logd') }, steps = [...$('steps').children], bus = $('bus');
+let at = 0, paused = false, visible = false, timer = 0;
+function play(now) {
+  const [who, style, text] = now;
+  if (typeof who === 'number') {
+    steps.forEach((s, i) => { s.className = i < who ? 'ok' : i === who ? 'now' : ''; });
+  } else if (who === '>' || who === '<') {
+    bus.className = 'bus'; void bus.offsetWidth;
+    bus.className = 'bus ' + (who === '>' ? 'go' : 'back');
+  } else {
+    const line = document.createElement('p');
+    line.className = style; line.textContent = text;
+    logs[who].append(line);
+  }
+}
+function next() {
+  timer = 0;
+  if (paused || !visible) return;
+  if (at === scene.length) {
+    at = 0;
+    Object.values(logs).forEach(l => l.replaceChildren());
+    steps.forEach(s => { s.className = ''; });
+  }
+  play(scene[at++]);
+  timer = setTimeout(next, at === scene.length ? 5000 : 850);
+}
+const resume = () => { if (!timer) next(); };
+if (calm) {
+  scene.forEach(play);
+  $('pause').hidden = true;
+} else {
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) resume(); }, { threshold: 0.15 }).observe($('bench'));
+  $('pause').onclick = e => {
+    paused = !paused;
+    e.target.textContent = paused ? 'Reprendre' : 'Pause';
+    e.target.setAttribute('aria-pressed', paused);
+    if (!paused) resume();
+  };
+}
+
+// Pages de l'application
+const legends = {
+  sessions: $('legend').textContent,
+  jobs: "Un job enchaîne des sessions préparées d'avance, l'une après l'autre ou toutes ensemble, tout de suite ou à l'heure choisie.",
+  statistiques: 'Les tokens de chaque modèle, fournisseur ou projet, sur un jour, un mois ou tout l\'historique.',
+};
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function select(tab) {
+  tabs.forEach(t => { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1; });
+  const { img, alt, w, h } = tab.dataset, shot = $('shot');
+  Object.assign(shot, { src: `img/${img}.webp`, alt, width: w, height: h });
+  $('legend').textContent = legends[img];
+  $('view').setAttribute('aria-labelledby', tab.id);
+}
+tabs.forEach((tab, i) => {
+  tab.onclick = () => select(tab);
+  tab.onkeydown = e => {
+    const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (way) { const t = tabs[(i + way + tabs.length) % tabs.length]; t.focus(); select(t); }
+  };
+});
+
+// Tunnel de la démo du métro
+for (let i = 0; i < 7; i++) {
+  const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  for (const [k, v] of Object.entries({ x: 60, y: 50, width: 520, height: 300, rx: 90, 'stroke-width': 5 })) r.setAttribute(k, v);
+  r.style.setProperty('--i', i); r.style.animationDelay = -i * 6 / 7 + 's';
+  if (i % 3 === 0) r.style.stroke = '#ff625c';
+  $('tunnel').append(r);
+}
