@@ -16,7 +16,8 @@ section{padding:clamp(80px,11vw,170px) var(--pad) 0;max-width:1560px;margin:auto
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:30;background:var(--eye);color:#04121a;padding:10px 16px}
 .note{color:var(--soft);font-size:.92rem;margin-top:18px}
 
-.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--pad);background:linear-gradient(#060a14f2,#060a1400)}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--pad) 26px;background:linear-gradient(#060a14 68%,#060a1400);pointer-events:none}
+.top>*{pointer-events:auto}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.05rem JB,monospace}
 .mark i,.word i{font-style:normal;font-weight:200}.mark b{color:var(--eye)}
 nav{display:flex;gap:clamp(14px,2.4vw,34px)}nav a{text-decoration:none;color:var(--soft);padding:8px 0}nav a:hover{color:var(--text)}
