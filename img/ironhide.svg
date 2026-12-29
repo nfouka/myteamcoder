@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="50" y1="6" x2="50" y2="46"><stop stop-color="#ff6a5e"/><stop offset="1" stop-color="#b3201d"/></linearGradient>
+    <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="32" y1="40" x2="68" y2="94"><stop stop-color="#eef2f7"/><stop offset="1" stop-color="#7f8a9a"/></linearGradient>
+    <radialGradient id="h"><stop stop-color="#6fe9ff" stop-opacity=".6"/><stop offset="1" stop-color="#6fe9ff" stop-opacity="0"/></radialGradient>
+    <g id="side">
+      <path fill="#7f8a9a" d="M82 34L94 38V62L82 68Z"/>
+      <path fill="#2b313c" d="M86 42L91 44V56L86 59Z"/>
+      <path fill="#d8342f" d="M70 34L84 28L85 68L77 86L66 92L71 66Z"/>
+      <path fill="#8e1a18" d="M85 60L77 86L66 92L69 78L79 64Z"/>
+      <ellipse cx="61" cy="52" rx="15" ry="10" fill="url(#h)"/>
+      <path fill="#1b2029" d="M52 48L71 45L70 58L54 58Z"/>
+      <path fill="#6fe9ff" d="M55 51L69 48L68 55L57 55.500Z"/>
+    </g>
+  </defs>
+  <path fill="url(#s)" d="M29 40H71L72 68L63 88L56 94H44L37 88L28 68Z"/>
+  <use href="#side" xlink:href="#side"/>
+  <use href="#side" xlink:href="#side" transform="translate(100 0) scale(-1 1)"/>
+  <path fill="#aeb8c6" d="M50 50L55 68L50 71L45 68Z"/>
+  <path fill="none" stroke="#4d5665" stroke-width="2" d="M41 77H59M45 83H55"/>
+  <path fill="url(#r)" d="M28 14L38 8H62L72 14L84 30L82 42L64 43L50 47L36 43L18 42L16 30Z"/>
+  <path fill="#7f8a9a" d="M41 4H59L62 26L56 38H44L38 26Z"/>
+  <path fill="#d8342f" d="M45 8H55L57 25L53 33H47L43 25Z"/>
+  <path fill="#8e1a18" d="M24 26L35 22V28L24 32ZM76 26L65 22V28L76 32Z"/>
+</svg>
