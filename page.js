@@ -243,7 +243,7 @@ function follow({ repo, id, steps, start, known, enough }) {
   }).catch(() => {});
 }
 follow({ repo: 'benchmark', id: 'd', steps: 28, start: '2026-12-29T23:24:07+01:00', known: 12, enough: 12 });
-follow({ repo: 'tour-eiffel', id: 'e', steps: 24, start: '2026-12-30T23:10:06+01:00', known: 0, enough: 3 });
+follow({ repo: 'tour-eiffel', id: 'e', steps: 15, start: '2026-12-31T00:15:23+01:00', known: 0, enough: 3 });
 
 // Pied de page : le nom géant monte à l'arrivée ; la lumière suit la souris, ou passe toute seule.
 const foot = document.querySelector('footer'), giant = document.querySelector('.giant');
