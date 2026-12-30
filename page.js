@@ -183,11 +183,34 @@ tabs.forEach((tab, i) => {
   };
 });
 
-// Tunnel de la démo du métro
-for (let i = 0; i < 7; i++) {
-  const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-  for (const [k, v] of Object.entries({ x: 60, y: 50, width: 520, height: 300, rx: 90, 'stroke-width': 5 })) r.setAttribute(k, v);
-  r.style.setProperty('--i', i); r.style.animationDelay = -i * 6 / 7 + 's';
-  if (i % 3 === 0) r.style.stroke = '#ff625c';
-  $('tunnel').append(r);
-}
+// Démo du métro : avancement réel et fin estimée, d'après les étapes publiées sur GitHub.
+// Sans réponse de GitHub, la page garde les chiffres du 30 décembre.
+const STEPS = 28, HOUR = 3600e3, demoStart = Date.parse('2026-12-29T23:24:07+01:00');
+const when = (t, parts) => new Date(t).toLocaleString(en ? 'en-GB' : 'fr-FR', { timeZone: 'Europe/Paris', ...parts });
+const day = t => when(t, { day: 'numeric', month: 'long', year: 'numeric' }), hour = t => when(t, { hour: '2-digit', minute: '2-digit' });
+fetch('https://api.github.com/repos/nfouka/benchmark/commits?per_page=100').then(r => r.ok ? r.json() : []).then(list => {
+  const ends = [demoStart]; // fin de chaque étape
+  for (const { commit } of list) {
+    const step = +(/^Étape (\d+) :/.exec(commit.message) || [])[1];
+    if (step <= STEPS) ends[step] = Math.max(ends[step] || 0, Date.parse(commit.committer.date));
+  }
+  const done = ends.length - 1, last = ends[done], left = STEPS - done;
+  if (done < 12) return;
+  $('d-bar').value = done;
+  $('d-steps').textContent = en ? `${done} of ${STEPS} steps done` : `${done} étapes sur ${STEPS} terminées`;
+  if (!left) {
+    const minutes = Math.round((last - demoStart) / 60e3);
+    $('d-total').textContent = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`;
+    $('d-label').textContent = en ? 'Finished' : 'Fin';
+    $('d-end').textContent = `${day(last)} ${en ? 'at' : 'à'} ${hour(last)}`;
+    return;
+  }
+  // Deux rythmes : depuis le début, et sur les cinq dernières étapes.
+  const before = ends[done - 5] || demoStart;
+  const guess = [(last - demoStart) / done, (last - before) / 5].map(pace => Math.max(last + left * pace, Date.now() + (left - 1) * pace)).sort((a, b) => a - b);
+  const [low, high] = guess.map(t => Math.round((t - demoStart) / HOUR));
+  $('d-total').textContent = low === high ? `≈ ${low} h` : `≈ ${low} ${en ? 'to' : 'à'} ${high} h`;
+  const [a, b] = guess;
+  $('d-end').textContent = day(a) === day(b) ? (en ? `${day(a)}, between ${hour(a)} and ${hour(b)}` : `${day(a)}, entre ${hour(a)} et ${hour(b)}`)
+    : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
+}).catch(() => {});
