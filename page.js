@@ -276,6 +276,8 @@ const showLive = n => {
   $('live-label').textContent = en ? (n > 1 ? 'sessions online' : 'session online') : n > 1 ? 'sessions en ligne' : 'session en ligne';
   $('live').hidden = false;
 };
+// Les essais de la page (copie locale, navigateur piloté) ne sont pas des visiteurs.
+const test = navigator.webdriver || !location.hostname.endsWith('github.io');
 const signal = async first => {
   if (document.hidden) return;
   const slot = Math.floor(Date.now() / SLOT);
@@ -283,7 +285,7 @@ const signal = async first => {
     const known = sessionStorage.getItem('slot') === String(slot); // page rechargée : déjà comptée
     if (known && !first) return;
     sessionStorage.setItem('slot', slot);
-    const now = await ask(known ? 'get' : 'hit', slot);
+    const now = await ask(known || test ? 'get' : 'hit', slot);
     // En début de tranche, tout le monde ne s'est pas encore signalé : on garde le plus grand des deux.
     showLive(Math.max(1, now, Date.now() % SLOT < 60e3 ? await ask('get', slot - 1) : 0));
   } catch { if (first) $('live').hidden = true; }
