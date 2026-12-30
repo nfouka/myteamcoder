@@ -235,3 +235,29 @@ if (!calm) {
   };
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(light); }).observe(foot);
 }
+
+// Sessions en ligne : chaque page visible se signale une fois par tranche de deux minutes sur un compteur public.
+// Rien d'autre n'est envoyé, sans cookie. Sans réponse, le nombre reste caché.
+const COUNTER = 'https://abacus.jasoncameron.dev/', SPACE = 's85c5de88b4dc981c', SLOT = 120e3;
+const ask = (verb, slot) => fetch(`${COUNTER}${verb}/${SPACE}/t${slot}`, { referrerPolicy: 'no-referrer' })
+  .then(r => r.ok ? r.json() : r.status === 404 ? { value: 0 } : Promise.reject()).then(r => r.value);
+const showLive = n => {
+  $('live-n').textContent = n.toLocaleString(en ? 'en-GB' : 'fr-FR');
+  $('live-label').textContent = en ? (n > 1 ? 'sessions online' : 'session online') : n > 1 ? 'sessions en ligne' : 'session en ligne';
+  $('live').hidden = false;
+};
+const signal = async first => {
+  if (document.hidden) return;
+  const slot = Math.floor(Date.now() / SLOT);
+  try {
+    const known = sessionStorage.getItem('slot') === String(slot); // page rechargée : déjà comptée
+    if (known && !first) return;
+    sessionStorage.setItem('slot', slot);
+    const now = await ask(known ? 'get' : 'hit', slot);
+    // En début de tranche, tout le monde ne s'est pas encore signalé : on garde le plus grand des deux.
+    showLive(Math.max(1, now, Date.now() % SLOT < 60e3 ? await ask('get', slot - 1) : 0));
+  } catch { if (first) $('live').hidden = true; }
+};
+signal(true);
+setInterval(signal, 15e3);
+document.addEventListener('visibilitychange', () => signal());
