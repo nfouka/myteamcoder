@@ -183,6 +183,28 @@ tabs.forEach((tab, i) => {
   };
 });
 
+// Quelle IA pour cette tâche ? L'IA locale d'abord.
+const choices = [...document.querySelectorAll('.choices button')];
+const advice = en ? {
+  small: ['opencode', 'Local AI, on its own', 'A small model is enough for a short change. No need to wake up a giant.', '#1b8a4b'],
+  tests: ['opencode', 'Local AI, on its own', 'Repetitive work with clear rules is a good fit for a local model. Prepare it in a job and let it run in turn.', '#1b8a4b'],
+  feature: ['Local duo', 'Two local models', 'One plans and checks, the other writes. The result is reviewed without calling on a distant AI.', '#8fdc5c'],
+  hard: ['Duo', 'Claude leads, local AI writes', 'Claude plans and reviews, the local AI writes the code. Keep Claude Code alone for the cases where that is not enough.', '#ff9f1c'],
+  private: ['opencode', 'Local AI only', 'Choose a model on your own server: neither your code nor your requests leave it. For longer work, take the local duo.', '#1b8a4b'],
+} : {
+  small: ['opencode', 'IA locale, seule', 'Un petit modèle suffit pour une modification courte. Inutile de réveiller un géant.', '#1b8a4b'],
+  tests: ['opencode', 'IA locale, seule', 'Un travail répétitif, avec des règles claires, convient bien à un modèle local. Préparez-le dans un job et laissez-le passer à son tour.', '#1b8a4b'],
+  feature: ['Duo local', 'Deux modèles locaux', "L'un planifie et contrôle, l'autre écrit. Le résultat est relu sans faire appel à une IA lointaine.", '#8fdc5c'],
+  hard: ['Duo', "Claude dirige, l'IA locale écrit", "Claude planifie et relit, l'IA locale écrit le code. Gardez Claude Code seul pour les cas où cela ne suffit pas.", '#ff9f1c'],
+  private: ['opencode', 'IA locale uniquement', 'Choisissez un modèle de votre serveur : ni votre code ni vos demandes n\'en sortent. Pour un travail plus long, prenez le duo local.', '#1b8a4b'],
+};
+choices.forEach(button => button.onclick = () => {
+  choices.forEach(b => b.setAttribute('aria-pressed', b === button));
+  const [mode, who, why, color] = advice[button.dataset.task];
+  $('a-mode').textContent = mode; $('a-who').textContent = who; $('a-why').textContent = why;
+  $('advice').style.setProperty('--c', color);
+});
+
 // Démo du métro : avancement réel et fin estimée, d'après les étapes publiées sur GitHub.
 // Sans réponse de GitHub, la page garde les chiffres du 30 décembre.
 const STEPS = 28, HOUR = 3600e3, demoStart = Date.parse('2026-12-29T23:24:07+01:00');

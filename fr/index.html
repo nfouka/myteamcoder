@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://nfouka.github.io/myteamcoder/">
 <link rel="icon" href="../img/logo.svg?v=2a4f4db0" type="image/svg+xml">
 <link rel="preload" href="../fonts/Saira.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=97e125a2">
+<link rel="stylesheet" href="../style.css?v=fe86df2c">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -23,7 +23,7 @@
 <header class="top">
   <a class="mark" href="#haut" aria-label="MyTeamCODER, haut de page"><img src="../img/logo.svg?v=2a4f4db0" alt="" width="30" height="30"><span><i>My</i>Team<b>CODER</b></span></a>
   <nav aria-label="Sections">
-    <a href="#duo">Le duo</a><a href="#ecran">L'application</a><a href="#demos">Démos</a><a href="#lancer">Lancer</a><a href="#equipe">Équipe</a><span class="langs"><a href="../" lang="en" hreflang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1f3f94" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0L60 40M60 0L0 40"/><path stroke="#d3263a" stroke-width="3" d="M0 0L60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0V40M0 20H60"/><path stroke="#d3263a" stroke-width="8" d="M30 0V40M0 20H60"/></svg></a><a href="./" lang="fr" hreflang="fr" title="Français" aria-label="Français" aria-current="page"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3f94" d="M0 0h10v20H0z"/><path fill="#e1343f" d="M20 0h10v20H20z"/></svg></a></span>
+    <a href="#duo">Le duo</a><a href="#ecran">L'application</a><a href="#demos">Démos</a><a href="#ecologie">Écologie</a><a href="#lancer">Lancer</a><a href="#equipe">Équipe</a><span class="langs"><a href="../" lang="en" hreflang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1f3f94" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0L60 40M60 0L0 40"/><path stroke="#d3263a" stroke-width="3" d="M0 0L60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0V40M0 20H60"/><path stroke="#d3263a" stroke-width="8" d="M30 0V40M0 20H60"/></svg></a><a href="./" lang="fr" hreflang="fr" title="Français" aria-label="Français" aria-current="page"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3f94" d="M0 0h10v20H0z"/><path fill="#e1343f" d="M20 0h10v20H20z"/></svg></a></span>
   </nav>
 </header>
 
@@ -162,6 +162,26 @@
   <p class="note">D'autres démos suivront ici.</p>
 </section>
 
+<section class="eco" id="ecologie">
+  <div class="lead"><h2>L'IA a une empreinte.<br>On la montre, et on aide à la réduire.</h2><p>En bas de la page Statistiques, un bilan écologique compare votre électricité et votre CO₂ à une consigne par jour. Quand vous la dépassez, il dit pourquoi et quelle IA plus légère utiliser.</p></div>
+  <figure class="report"><picture><source media="(max-width:820px)" srcset="../img/eco-bilan-petit.webp" width="816" height="1126"><img src="../img/eco-bilan.webp" width="1725" height="627" loading="lazy" alt="Bilan écologique : CO₂ à 124,6 % de la consigne et électricité à 113,7 %, en orange, une case colorée par jour et une analyse qui conseille de confier les tâches courantes à l'IA locale"></picture><figcaption>Le bilan sur 30 jours, avec une couleur par jour. Ici, il conseille de confier les tâches courantes à l'IA locale, nommée llamacpp.</figcaption></figure>
+  <ul class="scale" aria-label="Part de la consigne du jour"><li style="--c:#1b8a4b"><b>Très sobre</b>jusqu'à 50 %</li><li style="--c:#8fdc5c"><b>Dans la consigne</b>jusqu'à 100 %</li><li style="--c:#ff9f1c"><b>Consigne dépassée</b>jusqu'à 200 %</li><li style="--c:#d9363b"><b>Très au-dessus</b>au-delà</li></ul>
+  <div class="pick">
+    <div>
+      <h3>Quelle IA pour cette tâche ?</h3>
+      <p>Choisissez ce que vous avez à faire. Le conseil commence par l'IA locale et ne monte que si la tâche le demande.</p>
+      <div class="choices"><button type="button" data-task="small" aria-pressed="true">Une petite correction</button><button type="button" data-task="tests" aria-pressed="false">Des tests ou une documentation</button><button type="button" data-task="feature" aria-pressed="false">Une fonctionnalité complète</button><button type="button" data-task="hard" aria-pressed="false">Un bug complexe ou une architecture</button><button type="button" data-task="private" aria-pressed="false">Du code sensible</button></div>
+    </div>
+    <div class="advice" id="advice" aria-live="polite"><p class="mode" id="a-mode">opencode</p><p class="who" id="a-who">IA locale, seule</p><p class="why" id="a-why">Un petit modèle suffit pour une modification courte. Inutile de réveiller un géant.</p></div>
+  </div>
+  <div class="side">
+    <figure><picture><source media="(max-width:820px)" srcset="../img/eco-co2-petit.webp" width="816" height="835"><img src="../img/eco-co2.webp" width="1725" height="783" loading="lazy" alt="CO₂ estimé par jour, réparti entre Claude Code, un serveur local et Albert"></picture><figcaption>Le CO₂ estimé par jour : on voit tout de suite quel service pèse le plus.</figcaption></figure>
+    <div><h3>C'est quoi, une IA locale ?</h3><p>Un modèle qui tourne sur votre propre serveur, pas dans un centre de données lointain. Votre code reste chez vous. En France, un kilowattheure émet environ 46 g de CO₂, contre environ 350 g en moyenne aux États-Unis.</p></div>
+  </div>
+  <dl class="habits"><div><dt>Commencez par la plus petite IA capable de le faire</dt><dd>Passez à un modèle plus gros seulement si le résultat ne suffit pas.</dd></div><div><dt>Dites précisément ce que vous voulez</dt><dd>Une demande claire évite des corrections, et chaque correction consomme de nouveau.</dd></div><div><dt>Nouveau sujet, nouvelle session</dt><dd>Une longue conversation est relue à chaque réponse.</dd></div></dl>
+  <p class="note">Chiffres d'exemple. L'électricité et le CO₂ sont des estimations, pas des mesures au compteur ; la fabrication du matériel et l'entraînement des modèles ne sont pas comptés. Aucun texte officiel ne fixe de limite d'IA par personne : l'application applique des objectifs 2050 à la part du numérique, soit 241 g de CO₂ et 1,3 kWh par jour. Sources : <a href="https://agirpourlatransition.ademe.fr/particuliers/evaluer-son-impact/calculer-empreinte-carbone/connaissez-vous-votre-empreinte-climat">ADEME, 2 tonnes par personne</a>, <a href="https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf">ADEME-Arcep, empreinte du numérique en 2022</a>, <a href="https://www.epa.gov/egrid">EPA eGRID 2023</a>.</p>
+</section>
+
 <section class="start" id="lancer">
   <h2>Prêt en une commande</h2>
   <div class="two">
@@ -203,6 +223,6 @@ lancer.cmd
     <p class="copy">© 2027</p>
   </div></div>
 </footer>
-<script src="../page.js?v=70db9a95"></script>
+<script src="../page.js?v=5347bd45"></script>
 </body>
 </html>
