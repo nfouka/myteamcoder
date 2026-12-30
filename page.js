@@ -214,3 +214,24 @@ fetch('https://api.github.com/repos/nfouka/benchmark/commits?per_page=100').then
   $('d-end').textContent = day(a) === day(b) ? (en ? `${day(a)}, between ${hour(a)} and ${hour(b)}` : `${day(a)}, entre ${hour(a)} et ${hour(b)}`)
     : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
 }).catch(() => {});
+
+// Pied de page : le nom géant monte à l'arrivée ; la lumière suit la souris, ou passe toute seule.
+const foot = document.querySelector('footer'), giant = document.querySelector('.giant');
+if (!calm) {
+  let seen = false, aimed = 0, x = 0.5, y = 0.5, toX = 0.5, toY = 0.5;
+  foot.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const box = giant.getBoundingClientRect();
+    toX = (e.clientX - box.left) / box.width; toY = (e.clientY - box.top) / box.height; aimed = performance.now();
+  });
+  const light = now => {
+    if (!seen) return;
+    if (!aimed || now - aimed > 2500) { toX = 0.5 + 0.48 * Math.sin(now / 1500); toY = 0.5; }
+    x += (toX - x) * 0.08; y += (toY - y) * 0.08;
+    const top = giant.offsetTop - foot.offsetTop + foot.getBoundingClientRect().top;
+    foot.style.setProperty('--rise', Math.min(1, Math.max(0, (innerHeight - top) / (giant.offsetHeight * 1.1))).toFixed(3));
+    foot.style.setProperty('--px', (x * 100).toFixed(1) + '%'); foot.style.setProperty('--py', (y * 100).toFixed(1) + '%');
+    requestAnimationFrame(light);
+  };
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(light); }).observe(foot);
+}
