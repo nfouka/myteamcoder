@@ -205,37 +205,45 @@ choices.forEach(button => button.onclick = () => {
   $('advice').style.setProperty('--c', color);
 });
 
-// Démo du métro : avancement réel et fin estimée, d'après les étapes publiées sur GitHub.
-// Sans réponse de GitHub, la page garde les chiffres du 30 décembre.
-const STEPS = 28, HOUR = 3600e3, demoStart = Date.parse('2026-12-29T23:24:07+01:00');
+// Démos en construction : avancement réel et fin estimée, d'après les étapes publiées sur GitHub.
+// Sans réponse de GitHub, la page garde les chiffres écrits dans le HTML.
+const HOUR = 3600e3;
 const when = (t, parts) => new Date(t).toLocaleString(en ? 'en-GB' : 'fr-FR', { timeZone: 'Europe/Paris', ...parts });
 const day = t => when(t, { day: 'numeric', month: 'long', year: 'numeric' }), hour = t => when(t, { hour: '2-digit', minute: '2-digit' });
-fetch('https://api.github.com/repos/nfouka/benchmark/commits?per_page=100').then(r => r.ok ? r.json() : []).then(list => {
-  const ends = [demoStart]; // fin de chaque étape
-  for (const { commit } of list) {
-    const step = +(/^Étape (\d+) :/.exec(commit.message) || [])[1];
-    if (step <= STEPS) ends[step] = Math.max(ends[step] || 0, Date.parse(commit.committer.date));
-  }
-  const done = ends.length - 1, last = ends[done], left = STEPS - done;
-  if (done < 12) return;
-  $('d-bar').value = done;
-  $('d-steps').textContent = en ? `${done} of ${STEPS} steps done` : `${done} étapes sur ${STEPS} terminées`;
-  if (!left) {
-    const minutes = Math.round((last - demoStart) / 60e3);
-    $('d-total').textContent = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`;
-    $('d-label').textContent = en ? 'Finished' : 'Fin';
-    $('d-end').textContent = `${day(last)} ${en ? 'at' : 'à'} ${hour(last)}`;
-    return;
-  }
-  // Deux rythmes : depuis le début, et sur les cinq dernières étapes.
-  const before = ends[done - 5] || demoStart;
-  const guess = [(last - demoStart) / done, (last - before) / 5].map(pace => Math.max(last + left * pace, Date.now() + (left - 1) * pace)).sort((a, b) => a - b);
-  const [low, high] = guess.map(t => Math.round((t - demoStart) / HOUR));
-  $('d-total').textContent = low === high ? `≈ ${low} h` : `≈ ${low} ${en ? 'to' : 'à'} ${high} h`;
-  const [a, b] = guess;
-  $('d-end').textContent = day(a) === day(b) ? (en ? `${day(a)}, between ${hour(a)} and ${hour(b)}` : `${day(a)}, entre ${hour(a)} et ${hour(b)}`)
-    : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
-}).catch(() => {});
+// id : préfixe des éléments ; known : étapes déjà écrites dans la page ; enough : étapes nécessaires pour estimer la fin.
+function follow({ repo, id, steps, start, known, enough }) {
+  const el = name => $(`${id}-${name}`), begin = Date.parse(start);
+  fetch(`https://api.github.com/repos/nfouka/${repo}/commits?per_page=100`).then(r => r.ok ? r.json() : []).then(list => {
+    const ends = [begin]; // fin de chaque étape
+    for (const { commit } of list) {
+      const step = +(/^Étape (\d+) :/.exec(commit.message) || [])[1];
+      if (step <= steps) ends[step] = Math.max(ends[step] || 0, Date.parse(commit.committer.date));
+    }
+    const done = ends.length - 1, last = ends[done], left = steps - done;
+    if (done < known) return;
+    el('bar').value = done;
+    el('steps').textContent = en ? `${done} of ${steps} steps done` : `${done} étape${done > 1 ? 's' : ''} sur ${steps} terminée${done > 1 ? 's' : ''}`;
+    if (!left) {
+      const minutes = Math.round((last - begin) / 60e3);
+      el('total').textContent = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`;
+      el('label').textContent = en ? 'Finished' : 'Fin';
+      el('end').textContent = `${day(last)} ${en ? 'at' : 'à'} ${hour(last)}`;
+      el('bar').closest('.demo').querySelector('.state').remove();
+      return;
+    }
+    if (done < enough) return;
+    // Deux rythmes : depuis le début, et sur les cinq dernières étapes.
+    const back = Math.min(5, done), before = ends[done - back] || begin;
+    const guess = [(last - begin) / done, (last - before) / back].map(pace => Math.max(last + left * pace, Date.now() + (left - 1) * pace)).sort((a, b) => a - b);
+    const [low, high] = guess.map(t => Math.round((t - begin) / HOUR));
+    el('total').textContent = low === high ? `≈ ${low} h` : `≈ ${low} ${en ? 'to' : 'à'} ${high} h`;
+    const [a, b] = guess;
+    el('end').textContent = day(a) === day(b) ? (en ? `${day(a)}, between ${hour(a)} and ${hour(b)}` : `${day(a)}, entre ${hour(a)} et ${hour(b)}`)
+      : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
+  }).catch(() => {});
+}
+follow({ repo: 'benchmark', id: 'd', steps: 28, start: '2026-12-29T23:24:07+01:00', known: 12, enough: 12 });
+follow({ repo: 'tour-eiffel', id: 'e', steps: 24, start: '2026-12-30T23:10:06+01:00', known: 0, enough: 3 });
 
 // Pied de page : le nom géant monte à l'arrivée ; la lumière suit la souris, ou passe toute seule.
 const foot = document.querySelector('footer'), giant = document.querySelector('.giant');
