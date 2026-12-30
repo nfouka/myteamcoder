@@ -283,3 +283,18 @@ const signal = async first => {
 signal(true);
 setInterval(signal, 15e3);
 document.addEventListener('visibilitychange', () => signal());
+
+// Menu du téléphone.
+const burger = document.querySelector('.burger'), menu = $('menu');
+const toggleMenu = open => {
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', en ? (open ? 'Close the menu' : 'Open the menu') : open ? 'Fermer le menu' : 'Ouvrir le menu');
+  menu.classList.toggle('open', open);
+  document.documentElement.classList.toggle('menu', open);
+};
+burger.onclick = () => toggleMenu(burger.getAttribute('aria-expanded') !== 'true');
+menu.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); burger.focus(); }
+});
+matchMedia('(max-width:820px)').addEventListener('change', () => toggleMenu(false));
