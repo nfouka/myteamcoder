@@ -211,16 +211,21 @@ const HOUR = 3600e3;
 const when = (t, parts) => new Date(t).toLocaleString(en ? 'en-GB' : 'fr-FR', { timeZone: 'Europe/Paris', ...parts });
 const day = t => when(t, { day: 'numeric', month: 'long', year: 'numeric' }), hour = t => when(t, { hour: '2-digit', minute: '2-digit' });
 // id : préfixe des éléments ; known : étapes déjà écrites dans la page ; enough : étapes nécessaires pour estimer la fin.
-function follow({ repo, id, steps, start, known, enough }) {
+// marks : envois sans numéro qui terminent une étape.
+// recut : plan redécoupé à cette date ; ses étapes, renumérotées, sont décalées de `shift` pour garder un compte continu.
+function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks = {} }) {
   const el = name => $(`${id}-${name}`), begin = Date.parse(start);
   fetch(`https://api.github.com/repos/nfouka/${repo}/commits?per_page=100`).then(r => r.ok ? r.json() : []).then(list => {
     const ends = [begin]; // fin de chaque étape
     for (const { commit } of list) {
-      const step = +(/^Étape (\d+) :/.exec(commit.message) || [])[1];
-      if (step <= steps) ends[step] = Math.max(ends[step] || 0, Date.parse(commit.committer.date));
+      const time = Date.parse(commit.committer.date);
+      let step = +(/^Étape (\d+) :/.exec(commit.message) || [])[1] || marks[commit.message.split('\n')[0]];
+      if (recut && time > Date.parse(recut) && step <= steps - shift) step += shift;
+      if (step <= steps) ends[step] = Math.max(ends[step] || 0, time);
     }
     const done = ends.length - 1, last = ends[done], left = steps - done;
     if (done < known) return;
+    el('bar').max = steps;
     el('bar').value = done;
     el('steps').textContent = en ? `${done} of ${steps} steps done` : `${done} étape${done > 1 ? 's' : ''} sur ${steps} terminée${done > 1 ? 's' : ''}`;
     if (!left) {
@@ -242,8 +247,8 @@ function follow({ repo, id, steps, start, known, enough }) {
       : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
   }).catch(() => {});
 }
-follow({ repo: 'benchmark', id: 'd', steps: 28, start: '2026-12-29T23:24:07+01:00', known: 12, enough: 12 });
-follow({ repo: 'tour-eiffel', id: 'e', steps: 15, start: '2026-12-31T00:15:23+01:00', known: 0, enough: 3 });
+follow({ repo: 'benchmark', id: 'd', steps: 37, start: '2026-12-29T23:24:07+01:00', known: 23, enough: 23, recut: '2026-12-31T07:25:00+01:00', shift: 14 });
+follow({ repo: 'tour-eiffel', id: 'e', steps: 15, start: '2026-12-31T00:15:23+01:00', known: 5, enough: 3, marks: { 'Ajoute la tour Eiffel complète au coucher du soleil': 5 } });
 
 // Pied de page : le nom géant monte à l'arrivée ; la lumière suit la souris, ou passe toute seule.
 const foot = document.querySelector('footer'), giant = document.querySelector('.giant');
