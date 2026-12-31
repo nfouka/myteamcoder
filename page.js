@@ -213,7 +213,7 @@ const day = t => when(t, { day: 'numeric', month: 'long', year: 'numeric' }), ho
 // id : préfixe des éléments ; known : étapes déjà écrites dans la page ; enough : étapes nécessaires pour estimer la fin.
 // marks : envois sans numéro qui terminent une étape.
 // recut : plan redécoupé à cette date ; ses étapes, renumérotées, sont décalées de `shift` pour garder un compte continu.
-function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks = {} }) {
+function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks = {}, due }) {
   const el = name => $(`${id}-${name}`), begin = Date.parse(start);
   fetch(`https://api.github.com/repos/nfouka/${repo}/commits?per_page=100`).then(r => r.ok ? r.json() : []).then(list => {
     const ends = [begin]; // fin de chaque étape
@@ -236,6 +236,7 @@ function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks
       el('bar').closest('.demo').querySelector('.state').remove();
       return;
     }
+    if (due && Date.now() < Date.parse(due)) return; // livraison annoncée : le texte de la page reste affiché
     if (done < enough) return;
     // Deux rythmes : depuis le début, et sur les cinq dernières étapes.
     const back = Math.min(5, done), before = ends[done - back] || begin;
@@ -248,7 +249,7 @@ function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks
   }).catch(() => {});
 }
 follow({ repo: 'benchmark', id: 'd', steps: 37, start: '2026-12-29T23:24:07+01:00', known: 23, enough: 23, recut: '2026-12-31T07:25:00+01:00', shift: 14 });
-follow({ repo: 'tour-eiffel', id: 'e', steps: 15, start: '2026-12-31T00:15:23+01:00', known: 5, enough: 3, marks: { 'Ajoute la tour Eiffel complète au coucher du soleil': 5 } });
+follow({ repo: 'tour-eiffel', id: 'e', steps: 15, start: '2026-12-31T00:15:23+01:00', known: 5, enough: 3, marks: { 'Ajoute la tour Eiffel complète au coucher du soleil': 5 }, due: '2026-12-31T10:00:00+01:00' });
 
 // Pied de page : le nom géant monte à l'arrivée ; la lumière suit la souris, ou passe toute seule.
 const foot = document.querySelector('footer'), giant = document.querySelector('.giant');
