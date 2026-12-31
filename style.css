@@ -204,3 +204,5 @@ footer{--px:50%;--py:50%;margin-top:clamp(90px,11vw,170px);overflow:hidden}
 .demo .warn{position:relative;border:1px solid #ffb02e80;border-left:4px solid #ffb02e;background:#ffb02e17;padding:16px 18px 16px 58px;color:#f0dfc0}.demo .warn b{display:block;color:#ffc766;margin-bottom:4px}
 .demo .rush{border-color:#6fe9ff66;border-left-color:var(--eye);background:#6fe9ff12;color:#cfe6f2;margin-bottom:14px}.demo .rush b{color:var(--eye)}
 .warn svg{position:absolute;left:17px;top:16px;width:27px;height:25px}
+
+.eco.board .report img{box-shadow:0 50px 130px -40px #5a9dff59}.board .duos{margin-top:clamp(44px,6vw,90px)}.board .duos .lead{align-items:start}.board h3{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;font-weight:650}

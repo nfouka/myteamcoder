@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://nfouka.github.io/myteamcoder/">
 <link rel="icon" href="img/logo.svg?v=2a4f4db0" type="image/svg+xml">
 <link rel="preload" href="fonts/Saira.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=be1a5178">
+<link rel="stylesheet" href="style.css?v=910cc16a">
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -24,7 +24,7 @@
   <a class="mark" href="#haut" aria-label="MyTeamCODER, top of page"><img src="img/logo.svg?v=2a4f4db0" alt="" width="30" height="30"><span><i>My</i>Team<b>CODER</b></span></a>
   <button class="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <nav id="menu" aria-label="Sections">
-    <a href="#duo">The duo</a><a href="#ecran">The app</a><a href="#demos">Demos</a><a href="#ecologie">Ecology</a><a href="#lancer">Launch</a><a href="#equipe">Team</a><span class="langs"><a href="./" lang="en" hreflang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1f3f94" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0L60 40M60 0L0 40"/><path stroke="#d3263a" stroke-width="3" d="M0 0L60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0V40M0 20H60"/><path stroke="#d3263a" stroke-width="8" d="M30 0V40M0 20H60"/></svg></a><a href="fr/" lang="fr" hreflang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3f94" d="M0 0h10v20H0z"/><path fill="#e1343f" d="M20 0h10v20H20z"/></svg></a></span>
+    <a href="#duo">The duo</a><a href="#ecran">The app</a><a href="#kanban">Kanban</a><a href="#demos">Demos</a><a href="#ecologie">Ecology</a><a href="#lancer">Launch</a><a href="#equipe">Team</a><span class="langs"><a href="./" lang="en" hreflang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1f3f94" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0L60 40M60 0L0 40"/><path stroke="#d3263a" stroke-width="3" d="M0 0L60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0V40M0 20H60"/><path stroke="#d3263a" stroke-width="8" d="M30 0V40M0 20H60"/></svg></a><a href="fr/" lang="fr" hreflang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3f94" d="M0 0h10v20H0z"/><path fill="#e1343f" d="M20 0h10v20H20z"/></svg></a></span>
   </nav>
 </header>
 
@@ -122,6 +122,17 @@
     <p id="legend">Each agent has its own console and folder. A color tells you whether it is working, done or waiting for your approval.</p>
   </div>
   <p class="note">The app's interface is in French. Projects, agents and figures are samples.</p>
+</section>
+
+<section class="eco board" id="kanban">
+  <div class="lead"><h2>From an idea to approved work</h2><p>Each project has its own board. Write down an idea or dictate it, choose the models, and launch the card. An agent or a duo gets to work in the project folder.</p></div>
+  <figure class="report"><picture><source media="(max-width:820px)" srcset="img/projets-kanban-petit.webp" width="290" height="368"><img src="img/projets-kanban.webp" width="1247" height="392" loading="lazy" alt="Project board: three ideas, two cards ready to launch, one in progress at step 3 of 6, and one with three changed files waiting for approval"></picture><figcaption>A project board, from ideas to work waiting for your approval. If something is wrong, send the card back with a remark: the agent picks up the same conversation.</figcaption></figure>
+  <ul class="scale" aria-label="The life of a card"><li style="--c:#7d8798"><b>Note</b>One line is enough, typed or spoken</li><li style="--c:#22d3ee"><b>Launch</b>One button, or drag the card</li><li style="--c:#5a9dff"><b>Follow</b>Time, step and percentage on the card</li><li style="--c:#ffb83d"><b>Approve</b>Nothing is done until you accept it</li></ul>
+  <div class="duos">
+    <div class="lead"><h3>See what a duo is doing</h3><p>Each running duo also has its own board. Its steps move from “To do” to “In development”, “In review” and “Done”, with the time left.</p></div>
+    <figure><picture><source media="(max-width:820px)" srcset="img/kanban-petit.webp" width="348" height="330"><img src="img/kanban.webp" width="1464" height="551" loading="lazy" alt="Duo board: 11 steps done, step 12 in development and 11 to do"></picture><figcaption>The steps of a duo, updated as it works.</figcaption></figure>
+  </div>
+  <p class="note">The app's interface is in French. Projects and figures are samples.</p>
 </section>
 
 <section class="rules">
