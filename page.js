@@ -243,7 +243,7 @@ function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks
     const [low, high] = guess.map(t => Math.round((t - begin) / HOUR));
     el('total').textContent = low === high ? `≈ ${low} h` : `≈ ${low} ${en ? 'to' : 'à'} ${high} h`;
     const [a, b] = guess;
-    el('end').textContent = day(a) === day(b) ? (en ? `${day(a)}, between ${hour(a)} and ${hour(b)}` : `${day(a)}, entre ${hour(a)} et ${hour(b)}`)
+    el('end').textContent = b - a < 60e3 ? `${day(a)}, ${en ? 'around' : 'vers'} ${hour(a)}` : day(a) === day(b) ? (en ? `${day(a)}, between ${hour(a)} and ${hour(b)}` : `${day(a)}, entre ${hour(a)} et ${hour(b)}`)
       : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
   }).catch(() => {});
 }
