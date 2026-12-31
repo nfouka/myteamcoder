@@ -155,19 +155,18 @@
 <section class="demos" id="demos">
   <h2>Réalisé avec MyTeamCODER</h2>
   <article class="demo">
-    <a class="shot" href="https://nfouka.github.io/benchmark/" aria-label="Ouvrir la station de métro 3D"><figure><img src="../img/station.webp" width="1350" height="1410" loading="lazy" alt="L'entrée de la station, de nuit sous la pluie, sous un auvent en bois éclairé"><figcaption>Entrée sur la rue · vraie vue du jeu, étape 12</figcaption></figure><figure><img src="../img/quai.webp" width="1440" height="1080" loading="lazy" alt="Le quai B, avec son plafond à lamelles et ses reflets au sol"><figcaption>Quai B</figcaption></figure></a>
+    <a class="shot" href="https://nfouka.github.io/benchmark/" aria-label="Ouvrir la station de métro 3D"><figure><img src="../img/station.webp" width="1350" height="1410" loading="lazy" alt="L'entrée de la station, de nuit sous la pluie, sous un auvent en bois éclairé"><figcaption>Entrée sur la rue · vraie vue du jeu</figcaption></figure><figure><img src="../img/combat.webp" width="957" height="638" loading="lazy" alt="Deux zombies attaquent sur le quai A, vus derrière un fusil à pompe"><figcaption>Mode combat, quai A · scène préparée</figcaption></figure></a>
     <div>
       <h3>Station de métro 3D</h3>
-      <p>Quatre niveaux à explorer dans le navigateur, des rames animées, puis un mode combat. Textures, modèles et sons seront générés par le code, sans aucun fichier externe.</p>
+      <p>Quatre niveaux à explorer dans le navigateur, des rames animées, puis un mode combat. Textures, modèles et sons sont générés par le code, sans aucun fichier externe.</p>
       <dl class="crew">
-        <div class="c-dev"><dt>Développeur</dt><dd><strong>100 %</strong><span>du code de la démo est écrit par <a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF">NemoChonk-Nano-95B-A7B</a>, un SLM à 7 milliards de paramètres actifs, sur notre propre serveur.</span></dd></div>
-        <div class="c-orch"><dt>Orchestrateur</dt><dd><strong>0 ligne</strong><span>de code pour <b>Claude Code</b>. Avec Opus, il prépare le plan, confie les étapes et contrôle le résultat.</span></dd></div>
-        <div class="c-time"><dt>Temps de développement</dt><dd><strong id="d-total">≈ 30 à 39 h</strong>
-          <div class="when"><p><span>Début</span><time datetime="2026-12-29T23:24:07+01:00">29 décembre 2026 à 23:24:07</time></p><p><span id="d-label">Fin estimée</span><b id="d-end">31 décembre 2026, entre 05:50 et 14:49</b></p></div>
-          <progress id="d-bar" max="37" value="23" aria-labelledby="d-steps"></progress><p id="d-steps">23 étapes sur 37 terminées</p>
-          <span>Heure de Paris. Estimation d'après le rythme réel, recalculée après chaque étape publiée. Le plan est passé de 28 à 37 étapes, plus petites et plus sûres pour le modèle. Le modèle tourne sur une seule carte graphique <b>NVIDIA RTX PRO 4000</b> (24 Go), avec une partie en mémoire vive.</span></dd></div>
+        <div class="c-dev"><dt>Développeur</dt><dd><strong>NemoChonk + Sonnet</strong><span><a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF">NemoChonk-Nano-95B-A7B</a>, un SLM à 7 milliards de paramètres actifs, a écrit la station sur notre propre serveur. Claude Sonnet a écrit les armes et le combat, et a terminé les zombies.</span></dd></div>
+        <div class="c-orch"><dt>Orchestrateur</dt><dd><strong>Claude Code</strong><span>Avec Opus, il a préparé le plan, confié les étapes, puis assemblé et contrôlé le résultat.</span></dd></div>
+        <div class="c-time"><dt>Temps de développement</dt><dd><strong id="d-total">≈ 42 h</strong>
+          <div class="when"><p><span>Début</span><time datetime="2026-12-29T23:24:07+01:00">29 décembre 2026 à 23:24:07</time></p><p><span id="d-label">Fin</span><b id="d-end">31 décembre 2026</b></p></div>
+          <span>Heure de Paris. Durée totale, pauses comprises. NemoChonk a travaillé sur une seule carte graphique <b>NVIDIA RTX PRO 4000</b> (24 Go), avec une partie en mémoire vive.</span></dd></div>
       </dl>
-      <p class="state">En construction : la page se met à jour à chaque étape.</p>
+      <p class="state">Terminée : visite libre et mode combat.</p>
       <p class="go"><a class="btn" href="https://nfouka.github.io/benchmark/">Ouvrir la démo</a><a class="link" href="https://github.com/nfouka/benchmark">Voir son code</a></p>
     </div>
   </article>
@@ -177,7 +176,7 @@
       <h3>Station Métro (version light et écologique, T4)</h3>
       <p>Une seule station, avec moins d'exigences que la grande : visite libre, train dans lequel on peut monter, et combat contre des vagues de zombies. Tout tient dans un seul fichier.</p>
       <dl class="crew">
-        <div class="c-dev"><dt>Développeur</dt><dd><strong>100 % SLM</strong><span>Tout le code du jeu est écrit par <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a>, sur notre propre serveur.</span></dd></div>
+        <div class="c-dev"><dt>Développeur</dt><dd><strong>Qwen3.8 + Sonnet</strong><span><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a>, un SLM, a écrit le jeu sur notre propre serveur. Claude Sonnet a refait les trois armes et les finitions.</span></dd></div>
         <div class="c-orch"><dt>Carte graphique</dt><dd><strong>NVIDIA T4</strong><span>Une carte plus modeste que celle de la grande station.</span></dd></div>
         <div class="c-time"><dt>Temps de développement</dt><dd><strong>≈ 7 h</strong><span>Estimation du temps de travail du modèle, le 30 décembre 2026.</span></dd></div>
       </dl>

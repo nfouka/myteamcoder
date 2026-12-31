@@ -248,7 +248,6 @@ function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks
       : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
   }).catch(() => {});
 }
-follow({ repo: 'benchmark', id: 'd', steps: 37, start: '2026-12-29T23:24:07+01:00', known: 23, enough: 23, recut: '2026-12-31T07:25:00+01:00', shift: 14 });
 
 // Pied de page : le nom géant monte à l'arrivée ; la lumière suit la souris, ou passe toute seule.
 const foot = document.querySelector('footer'), giant = document.querySelector('.giant');
