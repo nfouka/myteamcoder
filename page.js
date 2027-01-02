@@ -248,6 +248,7 @@ function follow({ repo, id, steps, start, known, enough, recut, shift = 0, marks
       : en ? `between ${day(a)} at ${hour(a)} and ${day(b)} at ${hour(b)}` : `entre le ${day(a)} à ${hour(a)} et le ${day(b)} à ${hour(b)}`;
   }).catch(() => {});
 }
+follow({ repo: 'volcan', id: 'v', steps: 10, start: '2027-01-02T09:54:34+01:00', known: 8, enough: 10 });
 
 // Pied de page : le nom géant monte à l'arrivée ; la lumière suit la souris, ou passe toute seule.
 const foot = document.querySelector('footer'), giant = document.querySelector('.giant');
